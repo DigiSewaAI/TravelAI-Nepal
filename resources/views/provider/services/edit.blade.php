@@ -118,9 +118,9 @@
 
         <div>
           <label class="block text-gray-700 font-semibold mb-1">{{ __('messages.price') }}</label>
-          <div style="display:flex;gap:8px;">
-            <input type="number" name="price" value="{{ old('price', $service->price) }}" step="0.01" style="flex:1;">
-            <select name="currency" style="max-width:110px;">
+          <div style="display:flex;gap:8px;align-items:stretch;">
+            <input type="number" name="price" value="{{ old('price', $service->price) }}" step="0.01" placeholder="0.00" style="flex:1 1 0;min-width:0;">
+            <select name="currency" style="flex:0 0 100px;width:100px;">
               <option value="USD" {{ old('currency', $service->currency ?? 'USD') == 'USD' ? 'selected' : '' }}>USD</option>
               <option value="NPR" {{ old('currency', $service->currency ?? 'USD') == 'NPR' ? 'selected' : '' }}>NPR</option>
             </select>
