@@ -366,7 +366,7 @@
                 <p class="text-xs uppercase tracking-wider text-gray-500 font-semibold mt-1">{{ __('messages.categories') }}</p>
             </div>
             <div class="text-center">
-                <div class="text-3xl md:text-4xl font-black text-blue-600">726<span class="text-lg">+</span></div>
+                <div class="text-3xl md:text-4xl font-black text-blue-600">{{ number_format(\App\Models\Provider::where('is_active', true)->count()) }}</div>
                 <p class="text-xs uppercase tracking-wider text-gray-500 font-semibold mt-1">{{ __('messages.trusted_providers') }}</p>
             </div>
             <div class="text-center">
