@@ -435,16 +435,15 @@ class ServiceController extends Controller
             $allowedCategories = $providerType->serviceCategories->reject(function ($cat) use ($productCategorySlugs) {
                 return in_array($cat->slug, $productCategorySlugs);
             });
-
-            // 🆕 FIX: Ensure 'trekking' is always available for trekking providers (mirrors create())
-            if (str_contains($providerType->slug, 'trek') && !$allowedCategories->contains('slug', 'trekking')) {
-                $trekkingCat = ServiceCategory::where('slug', 'trekking')->first();
-                if ($trekkingCat) {
-                    $allowedCategories->push($trekkingCat);
-                }
-            }
         } else {
             $allowedCategories = ServiceCategory::whereNotIn('slug', $productCategorySlugs)->get();
+        }
+
+        // 🆕 FIX: Always include trekking so legacy services can migrate to trekking category
+        // (Seeded providers may have 'resort' type but own trek services)
+        $trekkingCat = ServiceCategory::where('slug', 'trekking')->first();
+        if ($trekkingCat && !$allowedCategories->contains('id', $trekkingCat->id)) {
+            $allowedCategories->push($trekkingCat);
         }
 
         $categories = $allowedCategories;
@@ -482,6 +481,12 @@ class ServiceController extends Controller
             $allowedIds = $providerType->serviceCategories->reject(function($cat) use ($productCategorySlugs) {
                 return in_array($cat->slug, $productCategorySlugs);
             })->pluck('id')->all();
+
+            // 🆕 FIX: Allow trekking as a migration target for legacy services
+            $trekkingCat = ServiceCategory::where('slug', 'trekking')->first();
+            if ($trekkingCat && !in_array($trekkingCat->id, $allowedIds, true)) {
+                $allowedIds[] = $trekkingCat->id;
+            }
 
             $submittedId = (int) $validated['service_category_id'];
 
