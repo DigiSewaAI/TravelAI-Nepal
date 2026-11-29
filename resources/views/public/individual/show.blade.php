@@ -201,16 +201,6 @@
         font-size: 14px;
     }
 
-    .ind-price-note {
-        padding: 12px;
-        background: #fef4e2;
-        color: #b45309;
-        border-radius: 8px;
-        font-size: 12px;
-        text-align: center;
-        margin-bottom: 12px;
-    }
-
     .ind-empty {
         background: #f8fafc;
         border: 2px dashed #e5e7eb;
@@ -231,7 +221,7 @@
 @if($errors->any())
     <div class="ind-alert">
         <div class="ind-alert-error">
-            <strong>Please fix:</strong>
+            <strong>{{ __('messages.individual_please_fix') }}</strong>
             <ul style="margin: 6px 0 0; padding-left: 20px;">
                 @foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach
             </ul>
@@ -263,10 +253,10 @@
             </p>
             <div class="ind-badges">
                 @if($provider->verification_status === 'verified')
-                    <span class="ind-badge verified"><i class="fas fa-shield-alt"></i> Verified Guide</span>
+                    <span class="ind-badge verified"><i class="fas fa-shield-alt"></i> {{ __('messages.individual_verified_guide') }}</span>
                 @endif
                 @if($detail?->experience_years)
-                    <span class="ind-badge exp"><i class="fas fa-award"></i> {{ $detail->experience_years }}+ Years Experience</span>
+                    <span class="ind-badge exp"><i class="fas fa-award"></i> {{ $detail->experience_years }} {{ __('messages.individual_years_experience') }}</span>
                 @endif
                 @if($detail?->specialties && count($detail->specialties) > 0)
                     <span class="ind-badge type"><i class="fas fa-mountain"></i> {{ $detail->specialties[0] }}</span>
@@ -286,20 +276,20 @@
                 <div class="ind-empty">
                     <i class="fas fa-user-tie"></i>
                     <p style="font-size: 15px; font-weight: 600; margin: 0;">
-                        Guide profile is being set up. Please check back later.
+                        {{ __('messages.individual_profile_setting_up') ?? 'Guide profile is being set up. Please check back later.' }}
                     </p>
                 </div>
             @else
                 @if($detail->bio)
                     <div class="ind-card">
-                        <h2><i class="fas fa-info-circle"></i> About the Guide</h2>
+                        <h2><i class="fas fa-info-circle"></i> {{ __('messages.individual_about_guide') }}</h2>
                         <p class="ind-bio">{{ $detail->bio }}</p>
                     </div>
                 @endif
 
                 @if($detail->specialties && count($detail->specialties) > 0)
                     <div class="ind-card">
-                        <h2><i class="fas fa-mountain"></i> Specialties</h2>
+                        <h2><i class="fas fa-mountain"></i> {{ __('messages.individual_specialties') }}</h2>
                         <div class="ind-tag-row">
                             @foreach($detail->specialties as $s)
                                 <span class="ind-tag">{{ $s }}</span>
@@ -310,7 +300,7 @@
 
                 @if($detail->languages && count($detail->languages) > 0)
                     <div class="ind-card">
-                        <h2><i class="fas fa-language"></i> Languages</h2>
+                        <h2><i class="fas fa-language"></i> {{ __('messages.individual_languages') }}</h2>
                         <div class="ind-tag-row">
                             @foreach($detail->languages as $l)
                                 <span class="ind-tag">{{ $l }}</span>
@@ -321,7 +311,7 @@
 
                 @if($detail->service_areas && count($detail->service_areas) > 0)
                     <div class="ind-card">
-                        <h2><i class="fas fa-map"></i> Service Areas</h2>
+                        <h2><i class="fas fa-map"></i> {{ __('messages.individual_service_areas') }}</h2>
                         <div class="ind-tag-row">
                             @foreach($detail->service_areas as $area)
                                 <span class="ind-tag">{{ $area }}</span>
@@ -332,7 +322,7 @@
 
                 @if($provider->description)
                     <div class="ind-card">
-                        <h2><i class="fas fa-building"></i> About {{ $provider->name }}</h2>
+                        <h2><i class="fas fa-building"></i> {{ __('messages.individual_about_provider') }} {{ $provider->name }}</h2>
                         <p class="ind-bio">{{ $provider->description }}</p>
                     </div>
                 @endif
@@ -343,61 +333,61 @@
         <div>
             <form class="ind-form" method="POST" action="{{ route('public.individual.book', $service->slug) }}">
                 @csrf
-                <h3><i class="fas fa-calendar-check" style="color:var(--indigo);"></i> Book This Guide</h3>
+                <h3><i class="fas fa-calendar-check" style="color:var(--indigo);"></i> {{ __('messages.individual_book_guide') }}</h3>
 
                 @if($pricePerDay > 0)
                     <div class="price-row">
                         <span class="price">Rs. {{ number_format($pricePerDay, 0) }}</span>
-                        <span class="price-label">per person / day</span>
+                        <span class="price-label">{{ __('messages.individual_per_person_day') }}</span>
                     </div>
                 @else
                     <div class="price-row">
-                        <span class="price" style="font-size: 20px;">Price on request</span>
+                        <span class="price" style="font-size: 20px;">{{ __('messages.individual_price_on_request') }}</span>
                     </div>
                 @endif
 
                 <div class="ind-field">
-                    <label>Start Date *</label>
+                    <label>{{ __('messages.individual_start_date') }} *</label>
                     <input type="date" name="start_date" required class="ind-input" min="{{ date('Y-m-d') }}" value="{{ old('start_date') }}">
                 </div>
 
                 <div class="ind-grid-2">
                     <div class="ind-field">
-                        <label>Days *</label>
+                        <label>{{ __('messages.individual_days') }} *</label>
                         <input type="number" name="duration_days" required min="1" max="365" class="ind-input" value="{{ old('duration_days', 1) }}">
                     </div>
                     <div class="ind-field">
-                        <label>Persons *</label>
+                        <label>{{ __('messages.individual_persons') }} *</label>
                         <input type="number" name="pax" required min="1" max="50" class="ind-input" value="{{ old('pax', 1) }}">
                     </div>
                 </div>
 
                 <div class="ind-field">
-                    <label>Your Name *</label>
-                    <input type="text" name="client_name" required maxlength="100" class="ind-input" value="{{ old('client_name') }}" placeholder="Full name">
+                    <label>{{ __('messages.individual_your_name') }} *</label>
+                    <input type="text" name="client_name" required maxlength="100" class="ind-input" value="{{ old('client_name') }}">
                 </div>
 
                 <div class="ind-field">
-                    <label>Email *</label>
-                    <input type="email" name="customer_email" required maxlength="150" class="ind-input" value="{{ old('customer_email') }}" placeholder="you@example.com">
+                    <label>{{ __('messages.individual_email') }} *</label>
+                    <input type="email" name="customer_email" required maxlength="150" class="ind-input" value="{{ old('customer_email') }}">
                 </div>
 
                 <div class="ind-field">
-                    <label>Phone (optional)</label>
-                    <input type="text" name="customer_phone" maxlength="30" class="ind-input" value="{{ old('customer_phone') }}" placeholder="+977-...">
+                    <label>{{ __('messages.individual_phone_optional') }}</label>
+                    <input type="text" name="customer_phone" maxlength="30" class="ind-input" value="{{ old('customer_phone') }}">
                 </div>
 
                 <div class="ind-field">
-                    <label>Special Requests (optional)</label>
-                    <textarea name="notes" rows="3" maxlength="1000" class="ind-input" placeholder="Any specific requirements...">{{ old('notes') }}</textarea>
+                    <label>{{ __('messages.individual_special_requests') }}</label>
+                    <textarea name="notes" rows="3" maxlength="1000" class="ind-input">{{ old('notes') }}</textarea>
                 </div>
 
                 <button type="submit" class="ind-btn">
-                    <i class="fas fa-paper-plane"></i> Send Booking Request
+                    <i class="fas fa-paper-plane"></i> {{ __('messages.individual_send_booking') }}
                 </button>
 
                 <p style="font-size: 11px; color: #9ca3af; text-align: center; margin-top: 12px; line-height: 1.5;">
-                    No payment required now. The guide will contact you to confirm details.
+                    {{ __('messages.individual_no_payment_note') }}
                 </p>
             </form>
         </div>

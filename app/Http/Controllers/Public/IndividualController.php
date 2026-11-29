@@ -93,6 +93,6 @@ class IndividualController extends Controller
             \Log::warning('Individual booking notification failed', ['booking_id' => $booking->id, 'error' => $e->getMessage()]);
         }
 
-        return back()->with('success', 'Booking recorded! Confirmation email sent to ' . $validated['customer_email'] . '. Booking ID: ' . $booking->booking_number);
+        return back()->with('success', __('messages.individual_booking_recorded') . ' ' . $validated['customer_email'] . ' — ' . $booking->booking_number);
     }
 }

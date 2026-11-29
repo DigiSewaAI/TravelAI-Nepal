@@ -13,68 +13,19 @@
 @section('content')
 <style>
     *, *::before, *::after { box-sizing: border-box; }
-    :root { --gold: #d97706; --gold-d: #b45309; --gold-soft: #fef3c7; --emerald: #059669; --emerald-soft: #d1fae5; }
+    :root { --gold: #d97706; --gold-d: #b45309; --gold-soft: #fef3c7; --emerald: #059669; }
 
-    .mc-hero {
-        position: relative;
-        height: 340px;
-        background: linear-gradient(135deg, #b45309, #d97706);
-        background-size: cover;
-        background-position: center;
-        border-radius: 0 0 30px 30px;
-        overflow: hidden;
-    }
-    .mc-hero::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.70) 100%);
-        border-radius: 0 0 30px 30px;
-    }
-
-    .mc-profile-wrap {
-        max-width: 1100px;
-        margin: -90px auto 40px;
-        padding: 0 24px;
-        position: relative;
-        z-index: 10;
-    }
-    .mc-profile-card {
-        background: #fff;
-        border-radius: 24px;
-        padding: 32px;
-        box-shadow: 0 20px 50px rgba(0,0,0,0.10);
-        display: flex;
-        align-items: center;
-        gap: 24px;
-        flex-wrap: wrap;
-        border: 1px solid #f3f4f6;
-    }
-    .mc-logo {
-        width: 120px;
-        height: 120px;
-        border-radius: 24px;
-        background: linear-gradient(135deg, #fef3c7, #fde68a);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 48px;
-        color: var(--gold-d);
-        flex-shrink: 0;
-        overflow: hidden;
-        box-shadow: 0 10px 25px rgba(217,119,6,0.25);
-    }
+    .mc-hero { position: relative; height: 340px; background: linear-gradient(135deg, #b45309, #d97706); background-size: cover; background-position: center; border-radius: 0 0 30px 30px; overflow: hidden; }
+    .mc-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.70) 100%); border-radius: 0 0 30px 30px; }
+    .mc-profile-wrap { max-width: 1100px; margin: -90px auto 40px; padding: 0 24px; position: relative; z-index: 10; }
+    .mc-profile-card { background: #fff; border-radius: 24px; padding: 32px; box-shadow: 0 20px 50px rgba(0,0,0,0.10); display: flex; align-items: center; gap: 24px; flex-wrap: wrap; border: 1px solid #f3f4f6; }
+    .mc-logo { width: 120px; height: 120px; border-radius: 24px; background: linear-gradient(135deg, #fef3c7, #fde68a); display: flex; align-items: center; justify-content: center; font-size: 48px; color: var(--gold-d); flex-shrink: 0; overflow: hidden; box-shadow: 0 10px 25px rgba(217,119,6,0.25); }
     .mc-logo img { width: 100%; height: 100%; object-fit: cover; }
-
     .mc-info { flex: 1; min-width: 260px; }
     .mc-name { font-size: 32px; font-weight: 900; color: #111; margin: 0 0 8px; letter-spacing: -0.5px; line-height: 1.1; }
     .mc-location { font-size: 14px; color: #6b7280; margin: 0 0 12px; display: flex; align-items: center; gap: 6px; }
     .mc-badges { display: flex; gap: 8px; flex-wrap: wrap; }
-    .mc-badge {
-        display: inline-flex; align-items: center; gap: 5px;
-        padding: 6px 14px; border-radius: 20px;
-        font-size: 12px; font-weight: 800; text-transform: uppercase;
-    }
+    .mc-badge { display: inline-flex; align-items: center; gap: 5px; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 800; text-transform: uppercase; }
     .mc-badge.verified { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
     .mc-badge.license { background: var(--gold-soft); color: var(--gold-d); border: 1px solid #fde68a; }
 
@@ -82,130 +33,40 @@
     .mc-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; }
     @media (max-width: 992px) { .mc-layout { grid-template-columns: 1fr; gap: 24px; } }
 
-    .mc-card {
-        background: #fff;
-        border: 1px solid #e5e7eb;
-        border-radius: 18px;
-        padding: 28px;
-        margin-bottom: 20px;
-    }
-    .mc-card h2 {
-        font-size: 20px;
-        font-weight: 900;
-        color: #111;
-        margin: 0 0 8px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
+    .mc-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 28px; margin-bottom: 20px; }
+    .mc-card h2 { font-size: 20px; font-weight: 900; color: #111; margin: 0 0 8px; display: flex; align-items: center; gap: 10px; }
     .mc-card h2 i { color: var(--gold); }
 
-    .mc-rates-table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 12px;
-    }
-    .mc-rates-table thead th {
-        text-align: left;
-        font-size: 11px;
-        font-weight: 800;
-        color: #6b7280;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        padding: 10px 12px;
-        border-bottom: 2px solid #f3f4f6;
-    }
-    .mc-rates-table thead th:nth-child(3),
-    .mc-rates-table thead th:nth-child(4) { text-align: right; }
-    .mc-rates-table tbody td {
-        padding: 14px 12px;
-        font-size: 14px;
-        border-bottom: 1px solid #f9fafb;
-    }
-    .mc-rates-table tbody td:nth-child(3),
-    .mc-rates-table tbody td:nth-child(4) { text-align: right; font-weight: 800; }
-    .mc-rates-table tbody td:nth-child(3) { color: var(--emerald); }
-    .mc-rates-table tbody td:nth-child(4) { color: var(--gold); }
+    .mc-rates-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    .mc-rates-table thead th { text-align: left; font-size: 11px; font-weight: 800; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; padding: 10px 12px; border-bottom: 2px solid #f3f4f6; }
+    .mc-rates-table thead th:nth-child(2), .mc-rates-table thead th:nth-child(3) { text-align: right; }
+    .mc-rates-table tbody td { padding: 14px 12px; font-size: 14px; border-bottom: 1px solid #f9fafb; }
+    .mc-rates-table tbody td:nth-child(2), .mc-rates-table tbody td:nth-child(3) { text-align: right; font-weight: 800; }
+    .mc-rates-table tbody td:nth-child(2) { color: var(--emerald); }
+    .mc-rates-table tbody td:nth-child(3) { color: var(--gold); }
     .mc-rates-table tbody tr:hover { background: #fafafa; }
     .mc-rates-table tbody tr:last-child td { border-bottom: none; }
-
     .mc-currency-flag { font-size: 24px; margin-right: 10px; }
     .mc-currency-code { font-weight: 800; color: #111; }
     .mc-currency-name { font-size: 12px; color: #6b7280; margin-top: 2px; }
 
-    .mc-info-row {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-        padding: 12px 0;
-        border-bottom: 1px solid #f3f4f6;
-    }
+    .mc-info-row { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f3f4f6; }
     .mc-info-row:last-child { border-bottom: none; }
-    .mc-info-icon {
-        width: 38px; height: 38px;
-        border-radius: 10px;
-        background: var(--gold-soft);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--gold-d);
-        flex-shrink: 0;
-    }
-    .mc-info-label {
-        font-size: 10px;
-        font-weight: 800;
-        color: #9ca3af;
-        text-transform: uppercase;
-        margin-bottom: 2px;
-    }
-    .mc-info-value {
-        font-size: 13px;
-        color: #111;
-        font-weight: 700;
-        word-break: break-word;
-        line-height: 1.4;
-    }
+    .mc-info-icon { width: 38px; height: 38px; border-radius: 10px; background: var(--gold-soft); display: flex; align-items: center; justify-content: center; color: var(--gold-d); flex-shrink: 0; }
+    .mc-info-label { font-size: 10px; font-weight: 800; color: #9ca3af; text-transform: uppercase; margin-bottom: 2px; }
+    .mc-info-value { font-size: 13px; color: #111; font-weight: 700; word-break: break-word; line-height: 1.4; }
     .mc-info-value a { color: var(--gold-d); text-decoration: none; }
     .mc-info-value a:hover { text-decoration: underline; }
 
-    .mc-cta-card {
-        background: linear-gradient(135deg, #b45309, #d97706);
-        color: #fff;
-        border: none;
-    }
+    .mc-cta-card { background: linear-gradient(135deg, #b45309, #d97706); color: #fff; border: none; }
     .mc-cta-card h2 { color: #fff; }
     .mc-cta-card h2 i { color: #fef3c7; }
     .mc-cta-card p { color: #fef3c7; font-size: 13px; line-height: 1.6; margin: 0 0 16px; }
-    .mc-cta-btn {
-        display: block;
-        background: #fff;
-        color: var(--gold-d);
-        padding: 13px;
-        border-radius: 10px;
-        text-align: center;
-        text-decoration: none;
-        font-weight: 800;
-        font-size: 14px;
-        transition: 0.2s;
-    }
+    .mc-cta-btn { display: block; background: #fff; color: var(--gold-d); padding: 13px; border-radius: 10px; text-align: center; text-decoration: none; font-weight: 800; font-size: 14px; transition: 0.2s; }
     .mc-cta-btn:hover { background: #fef3c7; transform: translateY(-1px); }
 
-    .mc-updated {
-        font-size: 11px;
-        color: #9ca3af;
-        margin-top: 12px;
-        text-align: right;
-        font-style: italic;
-    }
-
-    .mc-empty {
-        background: #f8fafc;
-        border: 2px dashed #e5e7eb;
-        border-radius: 18px;
-        padding: 40px 20px;
-        text-align: center;
-        color: #94a3b8;
-    }
+    .mc-updated { font-size: 11px; color: #9ca3af; margin-top: 12px; text-align: right; font-style: italic; }
+    .mc-empty { background: #f8fafc; border: 2px dashed #e5e7eb; border-radius: 18px; padding: 40px 20px; text-align: center; color: #94a3b8; }
     .mc-empty i { font-size: 40px; color: #cbd5e1; margin-bottom: 10px; display: block; }
     .mc-empty p { font-size: 14px; margin: 0; }
 
@@ -238,10 +99,10 @@
             </p>
             <div class="mc-badges">
                 @if($provider->verification_status === 'verified')
-                    <span class="mc-badge verified"><i class="fas fa-shield-alt"></i> Verified Exchange</span>
+                    <span class="mc-badge verified"><i class="fas fa-shield-alt"></i> {{ __('messages.mc_verified_exchange') }}</span>
                 @endif
                 @if($detail?->license_number)
-                    <span class="mc-badge license"><i class="fas fa-id-card"></i> License: {{ $detail->license_number }}</span>
+                    <span class="mc-badge license"><i class="fas fa-id-card"></i> {{ __('messages.mc_license') }}: {{ $detail->license_number }}</span>
                 @endif
             </div>
         </div>
@@ -255,23 +116,23 @@
         {{-- LEFT: Rates --}}
         <div>
             <div class="mc-card">
-                <h2><i class="fas fa-chart-line"></i> Live Exchange Rates</h2>
+                <h2><i class="fas fa-chart-line"></i> {{ __('messages.mc_live_rates') }}</h2>
                 <p style="font-size: 13px; color: #6b7280; margin: 0 0 16px;">
-                    Rates are in Nepalese Rupees (NPR). Buy = we buy foreign currency from you. Sell = we sell foreign currency to you.
+                    {{ __('messages.mc_rates_description') }}
                 </p>
 
                 @if($rates->isEmpty())
                     <div class="mc-empty">
                         <i class="fas fa-coins"></i>
-                        <p>No exchange rates available at the moment. Please contact us directly.</p>
+                        <p>{{ __('messages.mc_no_rates') ?? 'No exchange rates available at the moment. Please contact us directly.' }}</p>
                     </div>
                 @else
                     <table class="mc-rates-table">
                         <thead>
                             <tr>
-                                <th>Currency</th>
-                                <th>We Buy (NPR)</th>
-                                <th>We Sell (NPR)</th>
+                                <th>{{ __('messages.mc_currency') }}</th>
+                                <th>{{ __('messages.mc_we_buy') }}</th>
+                                <th>{{ __('messages.mc_we_sell') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -295,7 +156,7 @@
 
                     @if($lastUpdated)
                         <div class="mc-updated">
-                            <i class="fas fa-clock"></i> Last updated: {{ \Carbon\Carbon::parse($lastUpdated)->format('M d, Y') }}
+                            <i class="fas fa-clock"></i> {{ __('messages.mc_last_updated') }}: {{ \Carbon\Carbon::parse($lastUpdated)->format('M d, Y') }}
                         </div>
                     @endif
                 @endif
@@ -303,7 +164,7 @@
 
             @if($detail?->supported_currencies && count($detail->supported_currencies) > 0)
             <div class="mc-card">
-                <h2><i class="fas fa-globe"></i> All Supported Currencies</h2>
+                <h2><i class="fas fa-globe"></i> {{ __('messages.mc_all_supported') }}</h2>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px;">
                     @foreach($detail->supported_currencies as $c)
                         <span style="padding: 6px 14px; border-radius: 20px; background: var(--gold-soft); color: var(--gold-d); font-size: 12px; font-weight: 800;">{{ $c }}</span>
@@ -314,7 +175,7 @@
 
             @if($provider->description)
             <div class="mc-card">
-                <h2><i class="fas fa-info-circle"></i> About</h2>
+                <h2><i class="fas fa-info-circle"></i> {{ __('messages.mc_about') }}</h2>
                 <p style="font-size: 14px; color: #4b5563; line-height: 1.7; margin: 0;">{{ $provider->description }}</p>
             </div>
             @endif
@@ -323,13 +184,13 @@
         {{-- RIGHT: Contact --}}
         <div>
             <div class="mc-card">
-                <h2><i class="fas fa-address-card"></i> Contact</h2>
+                <h2><i class="fas fa-address-card"></i> {{ __('messages.mc_contact') }}</h2>
 
                 @if($provider->contact_phone)
                 <div class="mc-info-row">
                     <div class="mc-info-icon"><i class="fas fa-phone"></i></div>
                     <div style="flex:1;">
-                        <div class="mc-info-label">Phone</div>
+                        <div class="mc-info-label">{{ __('messages.mc_phone') }}</div>
                         <div class="mc-info-value"><a href="tel:{{ $provider->contact_phone }}">{{ $provider->contact_phone }}</a></div>
                     </div>
                 </div>
@@ -339,7 +200,7 @@
                 <div class="mc-info-row">
                     <div class="mc-info-icon"><i class="fas fa-envelope"></i></div>
                     <div style="flex:1;">
-                        <div class="mc-info-label">Email</div>
+                        <div class="mc-info-label">{{ __('messages.mc_email') }}</div>
                         <div class="mc-info-value"><a href="mailto:{{ $provider->contact_email }}">{{ $provider->contact_email }}</a></div>
                     </div>
                 </div>
@@ -349,7 +210,7 @@
                 <div class="mc-info-row">
                     <div class="mc-info-icon"><i class="fas fa-globe"></i></div>
                     <div style="flex:1;">
-                        <div class="mc-info-label">Website</div>
+                        <div class="mc-info-label">{{ __('messages.mc_website') }}</div>
                         <div class="mc-info-value"><a href="{{ $provider->website }}" target="_blank" rel="noopener">{{ $provider->website }}</a></div>
                     </div>
                 </div>
@@ -359,7 +220,7 @@
                 <div class="mc-info-row">
                     <div class="mc-info-icon"><i class="fas fa-map-marker-alt"></i></div>
                     <div style="flex:1;">
-                        <div class="mc-info-label">Address</div>
+                        <div class="mc-info-label">{{ __('messages.mc_address') }}</div>
                         <div class="mc-info-value">{{ $provider->address }}</div>
                     </div>
                 </div>
@@ -367,11 +228,11 @@
             </div>
 
             <div class="mc-card mc-cta-card">
-                <h2><i class="fas fa-headset"></i> Visit Us Today</h2>
-                <p>Walk in for the best rates. No appointment needed — we're ready to exchange your currency now.</p>
+                <h2><i class="fas fa-headset"></i> {{ __('messages.mc_visit_today') }}</h2>
+                <p>{{ __('messages.mc_walk_in_desc') }}</p>
                 @if($provider->contact_phone)
                 <a href="tel:{{ $provider->contact_phone }}" class="mc-cta-btn">
-                    <i class="fas fa-phone"></i> Call Now
+                    <i class="fas fa-phone"></i> {{ __('messages.mc_call_now') }}
                 </a>
                 @endif
             </div>
