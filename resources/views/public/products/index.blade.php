@@ -64,10 +64,6 @@
                 <div class="text-2xl font-black text-blue-600">{{ $products->total() }}</div>
                 <div class="text-[10.5px] text-gray-500 uppercase tracking-wider font-bold mt-1">{{ __('messages.products_count') }}</div>
             </div>
-            <div class="bg-white rounded-2xl border border-gray-100 p-5 hover:shadow-lg transition-all">
-                <div class="text-2xl font-black text-blue-600">{{ $locations->count() }}</div>
-                <div class="text-[10.5px] text-gray-500 uppercase tracking-wider font-bold mt-1">{{ __('messages.locations_count') }}</div>
-            </div>
         </div>
     </div>
 </section>
@@ -99,91 +95,6 @@
                     <div class="mt-12 flex justify-center">
                         {{ $products->links() }}
                     </div>
-<style>
-.btn-vm-premium {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 17px 36px;
-    border-radius: 14px;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.2px;
-    color: #ffffff;
-    overflow: hidden;
-    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-    box-shadow: 0 22px 44px -20px rgba(37, 99, 235, 1), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-    transition: transform 0.3s cubic-bezier(0.22, 0.85, 0.3, 1), box-shadow 0.3s cubic-bezier(0.22, 0.85, 0.3, 1);
-    border: none;
-    cursor: pointer;
-    white-space: nowrap;
-}
-.btn-vm-premium .btn-vm-shine {
-    position: absolute;
-    top: 0;
-    left: -60%;
-    width: 45%;
-    height: 100%;
-    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-    transform: skewX(-18deg);
-    transition: left 0.7s cubic-bezier(0.22, 0.85, 0.3, 1);
-    pointer-events: none;
-}
-.btn-vm-premium:hover .btn-vm-shine {
-    left: 130%;
-}
-.btn-vm-premium:hover {
-    transform: translateY(-3px) scale(1.015);
-    box-shadow: 0 30px 56px -22px rgba(37, 99, 235, 1), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-}
-.btn-vm-premium:active {
-    transform: translateY(-1px) scale(1);
-}
-.btn-vm-premium .btn-vm-text {
-    position: relative;
-    z-index: 1;
-}
-.btn-vm-premium .btn-vm-count {
-    position: relative;
-    z-index: 1;
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    background: rgba(255, 255, 255, 0.22);
-    padding: 4px 9px;
-    border-radius: 99px;
-}
-.btn-vm-premium .btn-vm-arrow {
-    position: relative;
-    z-index: 1;
-    width: 16px;
-    height: 16px;
-    transition: transform 0.3s cubic-bezier(0.22, 0.85, 0.3, 1);
-}
-.btn-vm-premium:hover .btn-vm-arrow {
-    transform: translateX(5px);
-}
-</style>
-{{-- ========== VIEW MORE PRODUCTS (Premium) ========== --}}
-<div class="mt-12 flex flex-col items-center gap-3">
-    <button type="button"
-            onclick='alert({!! json_encode(__('messages.catalogue_soon')) !!})'
-            class="btn-vm-premium">
-        <span class="btn-vm-shine"></span>
-        <span class="btn-vm-text">{{ __('messages.view_more_products') }}</span>
-        <span class="btn-vm-count">+6</span>
-        <svg class="btn-vm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14M13 6l6 6-6 6"/>
-        </svg>
-    </button>
-    <p class="text-[11.5px] font-semibold text-gray-400 text-center">
-        {{ __('messages.catalogue_soon') }}
-    </p>
-</div>
-
                 @else
                     <div class="flex flex-col items-center justify-center py-24 bg-white rounded-3xl border border-dashed border-gray-300 shadow-sm">
                         <div class="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center mb-5">
