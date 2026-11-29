@@ -113,6 +113,47 @@ class IndividualDashboardController extends Controller
         return response()->json(['success' => true, 'status' => $booking->status]);
     }
 
+        public function confirmBooking(Request $request, IndividualBooking $booking)
+    {
+        $provider = Auth::user()->getCurrentProvider();
+        abort_unless($provider && (int)$booking->provider_id === (int)$provider->id, 403);
+
+        if ($booking->status !== 'pending') {
+            return back()->with('error', 'Only pending bookings can be confirmed.');
+        }
+
+        $booking->status = 'confirmed';
+        $booking->confirmed_at = now();
+        $booking->save();
+        $booking->load('provider');
+
+        if (!empty($booking->customer_email)) {
+            try {
+                \Mail::to($booking->customer_email)->queue(new \App\Mail\IndividualBookingConfirmedMail($booking));
+            } catch (\Throwable $e) {
+                \Log::warning('Individual confirmed mail failed', ['booking_id' => $booking->id, 'error' => $e->getMessage()]);
+            }
+        }
+
+        return back()->with('success', 'Booking confirmed. Email sent to customer.');
+    }
+
+    public function completeBooking(Request $request, IndividualBooking $booking)
+    {
+        $provider = Auth::user()->getCurrentProvider();
+        abort_unless($provider && (int)$booking->provider_id === (int)$provider->id, 403);
+
+        if (!in_array($booking->status, ['confirmed', 'in_progress'], true)) {
+            return back()->with('error', 'Only confirmed bookings can be marked complete.');
+        }
+
+        $booking->status = 'completed';
+        $booking->completed_at = now();
+        $booking->save();
+
+        return back()->with('success', 'Booking marked as completed.');
+    }
+
     public function storeAssignment(Request $request)
     {
         $provider = Provider::where('user_id', Auth::id())

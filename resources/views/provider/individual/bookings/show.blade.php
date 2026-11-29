@@ -8,6 +8,7 @@
     [$sBg,$sFg] = $sc[$booking->status] ?? ['#f3f4f6','#6b7280'];
 @endphp
 <div style="display:flex;flex-direction:column;gap:18px">
+        @include('provider.individual.bookings._actions', ['booking' => $booking])
     <a href="{{ route('provider.individual.bookings.list') }}" style="display:inline-flex;align-items:center;gap:6px;color:var(--accent,#10b981);font-weight:700;text-decoration:none;font-size:13px;width:max-content">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
         All Bookings

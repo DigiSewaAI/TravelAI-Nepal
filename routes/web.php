@@ -417,6 +417,8 @@ Route::post('/transport/ai/cost-estimator', [\App\Http\Controllers\Provider\Tran
         // 🆕 Individual Services vertical dashboard routes
     Route::get('/individual/dashboard', [\App\Http\Controllers\Provider\IndividualDashboardController::class, 'index'])->name('individual.dashboard');
     Route::patch('/individual/bookings/{booking}/status', [\App\Http\Controllers\Provider\IndividualDashboardController::class, 'updateBookingStatus'])->name('individual.bookings.status');
+    Route::patch('/individual/bookings/{booking}/confirm', [\App\Http\Controllers\Provider\IndividualDashboardController::class, 'confirmBooking'])->name('individual.bookings.confirm');
+    Route::patch('/individual/bookings/{booking}/complete', [\App\Http\Controllers\Provider\IndividualDashboardController::class, 'completeBooking'])->name('individual.bookings.complete');
         // Individual CRUD Routes
     Route::post('/individual/assignments', [\App\Http\Controllers\Provider\IndividualDashboardController::class, 'storeAssignment'])->name('individual.assignments.store');
     Route::put('/individual/assignments/{assignment}', [\App\Http\Controllers\Provider\IndividualDashboardController::class, 'updateAssignment'])->name('individual.assignments.update');
