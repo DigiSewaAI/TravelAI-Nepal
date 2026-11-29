@@ -39,6 +39,12 @@ class HomeController extends Controller
 
     // Recent Check‑ins (existing)
     $recentCheckins = QrScan::with(['booking.service.provider', 'booking.traveler'])
+    ->whereHas('booking.service.provider', function ($query) {
+        $query->where('is_active', true);
+    })
+    ->whereHas('booking.service', function ($query) {
+        $query->where('status', 'active');
+    })
     ->latest('scanned_at')
     ->take(10)
     ->get()
