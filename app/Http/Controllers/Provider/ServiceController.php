@@ -65,9 +65,9 @@ class ServiceController extends Controller
             return null;
         }
 
-        // Map countType to category slugs
+        // Map countType to category slugs (support both legacy 'trek' and 'trekking')
         $categorySlugMap = [
-            'treks'  => ['trekking'],
+            'treks'  => ['trek', 'trekking'],
             'hotels' => ['hotel', 'resort', 'lodge', 'homestay'],
         ];
         $slugs = $categorySlugMap[$countType] ?? [$countType];
@@ -131,16 +131,14 @@ class ServiceController extends Controller
             $allowedCategories = $providerType->serviceCategories->reject(function ($cat) use ($productCategorySlugs) {
                 return in_array($cat->slug, $productCategorySlugs);
             });
-
-            // 🆕 FIX: Ensure 'trekking' is always available for trekking providers
-            if (str_contains($providerType->slug, 'trek') && !$allowedCategories->contains('slug', 'trekking')) {
-                $trekkingCat = ServiceCategory::where('slug', 'trekking')->first();
-                if ($trekkingCat) {
-                    $allowedCategories->push($trekkingCat);
-                }
-            }
         } else {
             $allowedCategories = ServiceCategory::whereNotIn('slug', $productCategorySlugs)->get();
+        }
+
+        // 🆕 FIX: Always include trek category (production uses 'trek', some installs use 'trekking')
+        $trekCat = ServiceCategory::whereIn('slug', ['trek', 'trekking'])->first();
+        if ($trekCat && !$allowedCategories->contains('id', $trekCat->id)) {
+            $allowedCategories->push($trekCat);
         }
 
         $categories = $allowedCategories;
@@ -163,7 +161,7 @@ class ServiceController extends Controller
         $categoryId = $request->input('service_category_id');
         $category = $categoryId ? \App\Models\ServiceCategory::find($categoryId) : null;
         if ($category) {
-            if ($category->slug === 'trekking') {
+            if (in_array($category->slug, ['trek', 'trekking'], true)) {
                 if ($redirect = $this->checkPlanLimit($provider, 'max_treks', \App\Models\Service::class, 'treks')) {
                     return $redirect;
                 }
@@ -439,11 +437,10 @@ class ServiceController extends Controller
             $allowedCategories = ServiceCategory::whereNotIn('slug', $productCategorySlugs)->get();
         }
 
-        // 🆕 FIX: Always include trekking so legacy services can migrate to trekking category
-        // (Seeded providers may have 'resort' type but own trek services)
-        $trekkingCat = ServiceCategory::where('slug', 'trekking')->first();
-        if ($trekkingCat && !$allowedCategories->contains('id', $trekkingCat->id)) {
-            $allowedCategories->push($trekkingCat);
+        // 🆕 FIX: Always include trek category (production uses 'trek', some installs use 'trekking')
+        $trekCat = ServiceCategory::whereIn('slug', ['trek', 'trekking'])->first();
+        if ($trekCat && !$allowedCategories->contains('id', $trekCat->id)) {
+            $allowedCategories->push($trekCat);
         }
 
         $categories = $allowedCategories;
@@ -482,10 +479,10 @@ class ServiceController extends Controller
                 return in_array($cat->slug, $productCategorySlugs);
             })->pluck('id')->all();
 
-            // 🆕 FIX: Allow trekking as a migration target for legacy services
-            $trekkingCat = ServiceCategory::where('slug', 'trekking')->first();
-            if ($trekkingCat && !in_array($trekkingCat->id, $allowedIds, true)) {
-                $allowedIds[] = $trekkingCat->id;
+            // 🆕 FIX: Allow trek category (production 'trek', some installs 'trekking') as migration target
+            $trekCat = ServiceCategory::whereIn('slug', ['trek', 'trekking'])->first();
+            if ($trekCat && !in_array($trekCat->id, $allowedIds, true)) {
+                $allowedIds[] = $trekCat->id;
             }
 
             $submittedId = (int) $validated['service_category_id'];
