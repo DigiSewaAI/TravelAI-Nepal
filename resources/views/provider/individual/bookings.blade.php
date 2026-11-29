@@ -42,7 +42,13 @@
                 <tr>
                     <td><strong>{{ $b->title }}</strong></td>
                     <td>{{ $b->client_name }}</td>
-                    <td><span class="pill" style="background:var(--emerald-soft); color:var(--emerald-d);">{{ __('messages.' . $b->service_type) ?? ucfirst($b->service_type) }}</span></td>
+                    @php
+    $rawType = $b->service_type;
+    $key = 'messages.' . $rawType;
+    $translated = __($key);
+    $displayType = ($translated === $key) ? ucfirst($rawType) : $translated;
+@endphp
+<td><span class="pill" style="background:var(--emerald-soft); color:var(--emerald-d);">{{ $displayType }}</span></td>
                     <td>{{ $b->start_date->format('M d, Y') }}</td>
                     <td style="font-weight:800">Rs {{ number_format($b->amount) }}</td>
                     <td><span class="pill" style="background:var(--amber-soft); color:#b45309;">{{ __('messages.' . $b->status) ?? ucfirst($b->status) }}</span></td>

@@ -59,7 +59,7 @@ class IndividualController extends Controller
         $booking = IndividualBooking::create([
             'provider_id'           => $provider->id,
             'service_id'            => $service->id,
-            'service_type'          => $detail->specialties[0] ?? 'Guide Service',
+            'service_type'          => 'guide',
             'client_name'           => $validated['client_name'],
             'customer_email'        => $validated['customer_email'],
             'customer_phone'        => $validated['customer_phone'] ?? null,
