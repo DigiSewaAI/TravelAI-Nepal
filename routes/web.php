@@ -183,6 +183,9 @@ Route::get('/artcraft/order/{order}/status', [\App\Http\Controllers\Public\ArtCr
 // 🆕 Individual (Guide) Public Page
 Route::get('/guide/{slug}', [\App\Http\Controllers\Public\IndividualController::class, 'show'])->name('public.individual.show');
 Route::post('/guide/{slug}/book', [\App\Http\Controllers\Public\IndividualController::class, 'book'])->name('public.individual.book');
+
+// 🆕 MoneyChanger Public Page
+Route::get('/money-changer/{slug}', [\App\Http\Controllers\Public\MoneyChangerController::class, 'show'])->name('public.money-changer.show');
 Route::post('/restaurant/{slug}/reserve', [\App\Http\Controllers\Public\RestaurantController::class, 'reserve'])->name('public.restaurant.reserve');
 
 // =============================================
