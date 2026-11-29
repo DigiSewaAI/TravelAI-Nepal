@@ -306,7 +306,7 @@ class ServiceController extends Controller
                 'duration_days' => 'required|integer|min:1',
                 'max_pax'       => 'nullable|integer|min:1',
             ]),
-            'hotel' => $request->validate([
+            'hotel', 'resort', 'lodge', 'homestay' => $request->validate([
                 'room_count'     => 'nullable|integer|min:0',
                 'star_rating'    => 'nullable|integer|between:1,5',
                 'amenities'      => 'nullable|string',
@@ -364,7 +364,7 @@ class ServiceController extends Controller
 
     private function upsertDetailRecord(Service $service, string $slug, array $data): void
     {
-        if ($slug === 'hotel' && isset($data['amenities']) && is_string($data['amenities'])) {
+        if (in_array($slug, ['hotel', 'resort', 'lodge', 'homestay'], true) && isset($data['amenities']) && is_string($data['amenities'])) {
             $data['amenities'] = array_values(array_filter(
                 array_map('trim', explode(',', $data['amenities']))
             ));
@@ -398,7 +398,7 @@ class ServiceController extends Controller
         match ($slug) {
             'trek'           => TrekDetail::updateOrCreate(['service_id' => $service->id], $data),
             'tour'           => TourDetail::updateOrCreate(['service_id' => $service->id], $data),
-            'hotel'          => HotelDetail::updateOrCreate(['service_id' => $service->id], $data),
+            'hotel', 'resort', 'lodge', 'homestay' => HotelDetail::updateOrCreate(['service_id' => $service->id], $data),
             'activity'       => ActivityDetail::updateOrCreate(['service_id' => $service->id], $data),
             'experience'     => ExperienceDetail::updateOrCreate(['service_id' => $service->id], $data),
             'transport'      => TransportDetail::updateOrCreate(['service_id' => $service->id], $data),
