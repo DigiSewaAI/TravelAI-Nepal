@@ -484,7 +484,7 @@
       <div class="bg-white/40 backdrop-blur-sm p-6 rounded-2xl border border-white shadow-lg">
   <div class="flex justify-between items-center border-b pb-3 mb-4">
     <span class="font-bold"><i class="fas fa-desktop text-blue-500 mr-2"></i> {{ __('messages.sample_dashboard_title') }}</span>
-    <span class="text-[10px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full uppercase tracking-wide">Sample</span>
+    <span class="text-[10px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full uppercase tracking-wide">{{ __('messages.sample_badge') }}</span>
   </div>
   
   <div class="relative rounded-lg overflow-hidden border border-gray-200 mb-4 shadow-sm bg-gray-50">
