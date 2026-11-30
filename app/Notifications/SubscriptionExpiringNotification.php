@@ -20,7 +20,7 @@ class SubscriptionExpiringNotification extends Notification
     public function toArray(object $notifiable): array
     {
         $provider = $this->subscription->provider;
-        $endsAt = $this->subscription->ends_at ?? $this->subscription->current_period_end ?? null;
+        $endsAt = $this->subscription->end_date;
 
         return [
             'type'            => 'subscription_expiring',

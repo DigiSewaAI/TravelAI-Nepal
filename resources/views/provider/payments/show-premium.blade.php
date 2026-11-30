@@ -63,6 +63,7 @@
 .ps-img{width:100%;height:260px;object-fit:cover;display:block}
 .ps-dl{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:640px){.ps-dl{grid-template-columns:1fr}}
+@media(max-width:768px){.ps-two-col{grid-template-columns:1fr !important}}
 .ps-dl>div{padding:12px 0}
 .ps-dl dt{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted,#64748b);margin-bottom:4px}
 .ps-dl dd{font-size:14px;font-weight:700;color:var(--text,#0f172a);margin:0}
