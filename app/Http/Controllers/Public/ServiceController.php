@@ -285,6 +285,14 @@ class ServiceController extends Controller
             if ($categorySlug === 'art-craft') {
                 return redirect()->route('public.artcraft.show', $slug);
             }
+
+            if ($categorySlug === 'guide') {
+                return redirect()->route('public.individual.show', $slug);
+            }
+
+            if ($categorySlug === 'money-changer') {
+                return redirect()->route('public.money-changer.show', $slug);
+            }
         }
 
         $service = Service::with([
