@@ -341,6 +341,14 @@
                       <span>Announcements</span>
                   </a>
                   @endif
+
+                  @if(Route::has('admin.notifications.settings'))
+                  <a href="{{ route('admin.notifications.settings') }}"
+                     class="sidebar-link flex items-center space-x-2 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 {{ request()->routeIs('admin.notifications.settings*') ? 'active' : '' }}">
+                      <i class="fas fa-cog w-5"></i>
+                      <span>Notification Settings</span>
+                  </a>
+                  @endif
                                     @if(Route::has('admin.pages.index'))
                   <a href="{{ route('admin.pages.index') }}"
                      class="sidebar-link flex items-center space-x-2 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 {{ request()->routeIs('admin.pages.*') ? 'active' : '' }}">
