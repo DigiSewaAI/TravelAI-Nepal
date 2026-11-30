@@ -2738,4 +2738,11 @@ return array (
     'mc_visit_today' => 'आज ही मिलें',
     'mc_walk_in_desc' => 'सर्वोत्तम दरों के लिए पैदल आएं। अपॉइंटमेंट की आवश्यकता नहीं — हम आपकी मुद्रा विनिमय के लिए तैयार हैं।',
     'mc_call_now' => 'अभी कॉल करें',
+        'public_verified_provider' => 'सत्यापित प्रदाता',
+            'restaurant_cta_text' => 'तुरंत अपनी जगह बुक करें — अग्रिम भुगतान की आवश्यकता नहीं।',
+    'restaurant_book_now' => 'अभी बुक करें ↓',
+    'st_free' => 'खाली',
+    'st_occupied' => 'व्यस्त',
+    'st_reserved' => 'आरक्षित',
+    'st_cleaning' => 'सफाई',
 );

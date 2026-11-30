@@ -3801,4 +3801,11 @@ return array (
 'mc_visit_today' => 'Visit Us Today',
 'mc_walk_in_desc' => 'Walk in for the best rates. No appointment needed — we\'re ready to exchange your currency now.',
 'mc_call_now' => 'Call Now',
+    'public_verified_provider' => 'Verified Provider',
+        'restaurant_cta_text' => 'Book your spot instantly — no advance payment needed.',
+    'restaurant_book_now' => 'Book Now ↓',
+    'st_free' => 'Free',
+    'st_occupied' => 'Occupied',
+    'st_reserved' => 'Reserved',
+    'st_cleaning' => 'Cleaning',
 );

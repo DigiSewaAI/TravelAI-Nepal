@@ -2737,4 +2737,11 @@ return array (
     'mc_visit_today' => '今天来访',
     'mc_walk_in_desc' => '欢迎亲临享受最优汇率。无需预约 — 我们随时为您兑换货币。',
     'mc_call_now' => '立即致电',
+        'public_verified_provider' => '认证提供商',
+            'restaurant_cta_text' => '立即预订座位 — 无需预付。',
+    'restaurant_book_now' => '立即预订 ↓',
+    'st_free' => '空闲',
+    'st_occupied' => '占用',
+    'st_reserved' => '已预订',
+    'st_cleaning' => '清洁中',
 );

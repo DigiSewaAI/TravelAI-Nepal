@@ -297,7 +297,7 @@
                 <div class="rest-profile-title-row">
                     <h1>{{ $provider->name }}</h1>
                     @if($provider->verification_status === 'verified')
-                        <span class="verified-badge"><i class="fas fa-check-circle"></i> Verified Provider</span>
+                        <span class="verified-badge"><i class="fas fa-check-circle"></i> {{ __('messages.public_verified_provider') }}</span>
                     @endif
                 </div>
                 <p class="rest-profile-location">
@@ -395,7 +395,7 @@
                             <div class="table-info">
                                 <h3 class="table-name">Table {{ $table->table_number }}</h3>
                                 <p class="table-seats"><i class="fas fa-users"></i> {{ $table->seats }} Seats</p>
-                                <span class="table-status {{ $table->status }}">{{ ucfirst(str_replace('_', ' ', $table->status)) }}</span>
+                                <span class="table-status {{ $table->status }}">{{ __('messages.st_' . $table->status) }}</span>
                             </div>
                         </div>
                     @endforeach
@@ -442,8 +442,8 @@
 
             <div class="info-card cta-card">
                 <h3><i class="fas fa-calendar-check"></i> {{ __('messages.public_reserve_now') ?? 'Reserve a Table' }}</h3>
-                <p class="cta-text">Book your spot instantly — no advance payment needed.</p>
-                <a href="#reservation" class="cta-btn">Book Now ↓</a>
+                <p class="cta-text">{{ __('messages.restaurant_cta_text') }}</p>
+                <a href="#reservation" class="cta-btn">{{ __('messages.restaurant_book_now') }}</a>
             </div>
         </aside>
     </div>
