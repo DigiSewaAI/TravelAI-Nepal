@@ -277,7 +277,7 @@
 {{-- ══════════════════════════════════════════════════════════ --}}
 {{-- INTERACTIVE MAP                                          --}}
 {{-- ══════════════════════════════════════════════════════════ --}}
-<section id="mapSection" class="py-16 bg-white">
+<section id="mapSection" class="py-16 bg-white relative z-0">
     <div class="max-w-7xl mx-auto px-6 md:px-10">
         <div class="flex flex-wrap justify-between items-end gap-4 mb-8">
             <div>
