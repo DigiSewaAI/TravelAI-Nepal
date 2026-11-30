@@ -3808,4 +3808,9 @@ return array (
     'st_occupied' => 'Occupied',
     'st_reserved' => 'Reserved',
     'st_cleaning' => 'Cleaning',
+        'public_seats' => 'Seats',
+    'public_email' => 'Email',
+    'public_phone' => 'Phone',
+    'public_website' => 'Website',
+    'public_address' => 'Address',
 );

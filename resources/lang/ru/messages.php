@@ -3331,4 +3331,9 @@ return array (
     'st_occupied' => 'Занято',
     'st_reserved' => 'Забронировано',
     'st_cleaning' => 'Уборка',
+        'public_seats' => 'Мест',
+    'public_email' => 'Эл. почта',
+    'public_phone' => 'Телефон',
+    'public_website' => 'Сайт',
+    'public_address' => 'Адрес',
 );

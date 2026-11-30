@@ -2745,4 +2745,9 @@ return array (
     'st_occupied' => 'व्यस्त',
     'st_reserved' => 'आरक्षित',
     'st_cleaning' => 'सफाई',
+        'public_seats' => 'सीट',
+    'public_email' => 'ईमेल',
+    'public_phone' => 'फ़ोन',
+    'public_website' => 'वेबसाइट',
+    'public_address' => 'पता',
 );

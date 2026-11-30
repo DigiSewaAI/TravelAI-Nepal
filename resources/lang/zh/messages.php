@@ -2744,4 +2744,9 @@ return array (
     'st_occupied' => '占用',
     'st_reserved' => '已预订',
     'st_cleaning' => '清洁中',
+        'public_seats' => '座位',
+    'public_email' => '电子邮件',
+    'public_phone' => '电话',
+    'public_website' => '网站',
+    'public_address' => '地址',
 );

@@ -394,7 +394,7 @@
                             </div>
                             <div class="table-info">
                                 <h3 class="table-name">Table {{ $table->table_number }}</h3>
-                                <p class="table-seats"><i class="fas fa-users"></i> {{ $table->seats }} Seats</p>
+                                <p class="table-seats"><i class="fas fa-users"></i> {{ $table->seats }} {{ __('messages.public_seats') }}</p>
                                 <span class="table-status {{ $table->status }}">{{ __('messages.st_' . $table->status) }}</span>
                             </div>
                         </div>
@@ -410,25 +410,25 @@
                 @if($provider->contact_email)
                 <div class="info-item">
                     <div class="info-icon"><i class="fas fa-envelope"></i></div>
-                    <div class="info-content"><div class="info-label">Email</div><div class="info-value"><a href="mailto:{{ $provider->contact_email }}">{{ $provider->contact_email }}</a></div></div>
+                    <div class="info-content"><div class="info-label">{{ __('messages.public_email') }}</div><div class="info-value"><a href="mailto:{{ $provider->contact_email }}">{{ $provider->contact_email }}</a></div></div>
                 </div>
                 @endif
                 @if($provider->contact_phone)
                 <div class="info-item">
                     <div class="info-icon"><i class="fas fa-phone"></i></div>
-                    <div class="info-content"><div class="info-label">Phone</div><div class="info-value"><a href="tel:{{ $provider->contact_phone }}">{{ $provider->contact_phone }}</a></div></div>
+                    <div class="info-content"><div class="info-label">{{ __('messages.public_phone') }}</div><div class="info-value"><a href="tel:{{ $provider->contact_phone }}">{{ $provider->contact_phone }}</a></div></div>
                 </div>
                 @endif
                 @if($provider->website)
                 <div class="info-item">
                     <div class="info-icon"><i class="fas fa-globe"></i></div>
-                    <div class="info-content"><div class="info-label">Website</div><div class="info-value"><a href="{{ $provider->website }}" target="_blank" rel="noopener">{{ $provider->website }}</a></div></div>
+                    <div class="info-content"><div class="info-label">{{ __('messages.public_website') }}</div><div class="info-value"><a href="{{ $provider->website }}" target="_blank" rel="noopener">{{ $provider->website }}</a></div></div>
                 </div>
                 @endif
                 @if($provider->address)
                 <div class="info-item">
                     <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
-                    <div class="info-content"><div class="info-label">Address</div><div class="info-value">{{ $provider->address }}</div></div>
+                    <div class="info-content"><div class="info-label">{{ __('messages.public_address') }}</div><div class="info-value">{{ $provider->address }}</div></div>
                 </div>
                 @endif
             </div>

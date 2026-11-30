@@ -3766,4 +3766,9 @@ return array (
     'st_occupied' => 'व्यस्त',
     'st_reserved' => 'आरक्षित',
     'st_cleaning' => 'सफा गर्दै',
+        'public_seats' => 'सिट',
+    'public_email' => 'इमेल',
+    'public_phone' => 'फोन',
+    'public_website' => 'वेबसाइट',
+    'public_address' => 'ठेगाना',
 );
