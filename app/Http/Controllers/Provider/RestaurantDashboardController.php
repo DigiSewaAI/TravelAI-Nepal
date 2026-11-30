@@ -258,7 +258,7 @@ class RestaurantDashboardController extends Controller
 
         MenuItem::create([
             'provider_id' => $provider->id,
-            'service_id' => $provider->services()->first()->id,
+            'service_id' => $provider->services()->first()?->id,
             'name' => $validated['name'],
             'price' => $validated['price'],
             'currency' => 'NPR',
