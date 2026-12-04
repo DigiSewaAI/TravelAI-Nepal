@@ -260,97 +260,72 @@ class ServiceController extends Controller
         ));
     }
 
-    /**
-     * Display a single service detail.
-     */
-        public function show($slug)
-    {
-        // 🆕 Redirect dedicated verticals to their new Premium Public Pages
-        $checkService = Service::where('slug', $slug)->with('category')->first();
-        if ($checkService) {
-            $categorySlug = optional($checkService->category)->slug;
+    public function show($slug)
+{
+    // 🆕 Redirect dedicated verticals to their Premium Public Pages
+    $checkService = Service::where('slug', $slug)->with('category')->first();
+    if ($checkService) {
+        $categorySlug = optional($checkService->category)->slug;
 
-            if ($categorySlug === 'restaurant') {
-                return redirect()->route('public.restaurant.show', $slug);
-            }
+        $redirectMap = [
+            'restaurant'    => 'public.restaurant.show',
+            'hotel'         => 'public.hotel.show',
+            'transport'     => 'public.transport.show',
+            'art-craft'     => 'public.artcraft.show',
+            'guide'         => 'public.individual.show',
+            'money-changer' => 'public.money-changer.show',
+        ];
 
-            if ($categorySlug === 'hotel') {
-                return redirect()->route('public.hotel.show', $slug);
-            }
-
-            if ($categorySlug === 'transport') {
-                return redirect()->route('public.transport.show', $slug);
-            }
-
-            if ($categorySlug === 'art-craft') {
-                return redirect()->route('public.artcraft.show', $slug);
-            }
-
-            if ($categorySlug === 'guide') {
-                return redirect()->route('public.individual.show', $slug);
-            }
-
-            if ($categorySlug === 'money-changer') {
-                return redirect()->route('public.money-changer.show', $slug);
-            }
+        if (isset($redirectMap[$categorySlug])) {
+            return redirect()->route($redirectMap[$categorySlug], $slug);
         }
-
-        $service = Service::with([
-            'provider',
-            'category',
-            'trekDetail',
-            'tourDetail',
-            'hotelDetail',
-            'transportDetail.fromLocation:id,city',
-            'transportDetail.toLocation:id,city',
-            'location',
-            'itineraryDays.items',
-            'itineraryDays.media',
-            'itineraryDays.startWaypoint:id,name,altitude,latitude,longitude',
-            'itineraryDays.endWaypoint:id,name,altitude,latitude,longitude',
-            'itineraryDays.overnightWaypoint:id,name,altitude,latitude,longitude',
-    // PROVIDER-ITINERARY-09B-03: Public future scheduled departures
-    // - scheduled only, end_date >= today (P2)
-    // - reserved seats = SUM(guest_count) for consuming statuses (P3)
-    'departures' => function ($q) {
-        $q->where('status', 'scheduled')
-          ->where('end_date', '>=', now()->toDateString())
-          ->withSum(['bookings as reserved_seats' => function ($qq) {
-              $qq->whereIn('status', ['pending', 'confirmed', 'completed']);
-          }], 'guest_count')
-          ->orderBy('start_date');
-    },
-])
-->where('slug', $slug)
-->where('status', 'active')
-->firstOrFail();
-
-        // PROVIDER-ITINERARY-09A: Paginated approved reviews (single authoritative query)
-        // - Reuses Service::reviews() relation (already approved-only)
-        // - Eager loads safe user fields only (id, name) — no email/phone/PII
-        $reviews = $service->reviews()
-            ->with(['user:id,name', 'provider:id,name,slug'])
-            ->latest()
-            ->paginate(5);
-
-        // PROVIDER-ITINERARY-09A: Related services
-        // - Same provider OR same category (Master P1)
-        // - Current service excluded
-        // - Active only
-        // - Deduped by query construction (each service naturally unique)
-        $relatedServices = Service::with(['provider:id,name,slug', 'category:id,name,slug'])
-            ->where('id', '!=', $service->id)
-            ->where('status', 'active')
-            ->where(function ($q) use ($service) {
-                $q->where('provider_id', $service->provider_id)
-                  ->orWhere('service_category_id', $service->service_category_id);
-            })
-            ->orderByDesc('created_at')
-            ->take(4)
-            ->get();
-
-        return view('public.services.show', compact('service', 'relatedServices', 'reviews'));
     }
+
+    $service = Service::with([
+        'provider',
+        'category',
+        'trekDetail',
+        'tourDetail',
+        'hotelDetail',
+        'transportDetail.fromLocation:id,city',
+        'transportDetail.toLocation:id,city',
+        'location',
+        'itineraryDays.items',
+        'itineraryDays.media',
+        'itineraryDays.startWaypoint:id,name,altitude,latitude,longitude',
+        'itineraryDays.endWaypoint:id,name,altitude,latitude,longitude',
+        'itineraryDays.overnightWaypoint:id,name,altitude,latitude,longitude',
+        'departures' => function ($q) {
+            $q->where('status', 'scheduled')
+              ->where('end_date', '>=', now()->toDateString())
+              ->withSum(['bookings as reserved_seats' => function ($qq) {
+                  $qq->whereIn('status', ['pending', 'confirmed', 'completed']);
+              }], 'guest_count')
+              ->orderBy('start_date');
+        },
+    ])
+    ->where('slug', $slug)
+    ->where('status', 'active')
+    ->firstOrFail();
+
+    $reviews = $service->reviews()
+        ->with(['user:id,name', 'provider:id,name,slug'])
+        ->latest()
+        ->paginate(5);
+
+    $relatedServices = Service::with(['provider:id,name,slug', 'category:id,name,slug'])
+        ->where('id', '!=', $service->id)
+        ->where('status', 'active')
+        ->where(function ($q) use ($service) {
+            $q->where('provider_id', $service->provider_id)
+              ->orWhere('service_category_id', $service->service_category_id);
+        })
+        ->orderByDesc('created_at')
+        ->take(4)
+        ->get();
+
+    return view('public.services.show', compact('service', 'relatedServices', 'reviews'));
+}
 
     /**
      * Display a provider's profile page.

@@ -44,6 +44,8 @@ class AppServiceProvider extends ServiceProvider
         // 🆕 Register Review Observer (aggregate recalculation on status change)
         \App\Models\Review::observe(\App\Observers\ReviewObserver::class);
 
+        \App\Models\Provider::observe(\App\Observers\ProviderObserver::class);
+
         // ✅ Force Translation Loader
         $this->loadTranslationsFrom(base_path('lang'), 'messages');
 
