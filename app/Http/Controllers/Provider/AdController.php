@@ -152,6 +152,14 @@ return view(($provider_layout === 'layouts.provider') ? 'provider.ads.index' : '
             'status'            => 'pending',
         ]);
 
+        // 🆕 Notify admins (preference-aware)
+        \App\Services\NotificationPreferenceService::alertAdmins(
+            'advertisement',
+            'New Advertisement Submitted',
+            $provider->name . ' submitted "' . $ad->title . '" for review',
+            url('/admin/ads/' . $ad->id)
+        );
+
         return redirect()
             ->route('provider.ads.show', $ad)
             ->with('success', __('messages.ads_created_success'));

@@ -15,15 +15,16 @@ class NotificationPreference extends Model
 
     /** Master list of notification categories — all wired in Chunk 2 */
     public const CATEGORIES = [
-        'provider_registered'     => 'New Provider Registration',
-        'subscription_created'    => 'Subscription Created / Renewed',
-        'subscription_expiring'   => 'Subscription Expiring (7 days before)',
-        'subscription_expired'    => 'Subscription Expired',
-        'manual_claim'            => 'Manual Claim Submitted',
-        'advertisement_submitted' => 'Advertisement Submitted',
-        'verification_submitted'  => 'Verification Document Submitted',
-        'sos_alert_pending'       => 'SOS Alert Pending > 30 min',
-        'large_payment'           => 'Large Payment Received (Rs 50k+)',
+        'provider'              => 'New Provider Registration',
+        'subscription'          => 'Subscription Created / Updated',
+        'subscription_expiring' => 'Subscription Expiring (7 days before)',
+        'subscription_expired'  => 'Subscription Expired',
+        'claim'                 => 'Manual Claim Submitted',
+        'advertisement'         => 'Advertisement Submitted',
+        'verification'          => 'Verification Document Submitted',
+        'sos_pending'           => 'SOS Alert Pending > 30 min',
+        'review'                => 'New Review Submitted',
+        'payment'               => 'Large / Manual Payment',
     ];
 
     public function user()

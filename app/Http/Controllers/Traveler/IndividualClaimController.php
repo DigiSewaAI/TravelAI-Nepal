@@ -128,6 +128,14 @@ class IndividualClaimController extends Controller
             $attempt->update(['status' => 'verified']);
         });
 
+        // 🆕 Notify admins (preference-aware) — fires after successful commit
+        \App\Services\NotificationPreferenceService::alertAdmins(
+            'claim',
+            'New Individual Claim',
+            auth()->user()->name . ' verified and claimed a guide booking',
+            url('/admin/claims')
+        );
+
         return redirect()->route('traveler.dashboard-v2')->with('success', 'Booking claimed!');
     }
 

@@ -66,4 +66,26 @@ class NotificationPreferenceService
         }
         return $count;
     }
+        /**
+     * ONE-LINE admin notification with preference check.
+     * Usage: NotificationPreferenceService::alertAdmins('claim', 'New Claim', 'User X submitted', url('/admin/claims'));
+     */
+    public static function alertAdmins(string $category, string $title, string $message, ?string $url = null): void
+    {
+        try {
+            $url = $url ?: url('/admin/dashboard');
+            foreach (self::getAdmins() as $admin) {
+                if (self::shouldNotify($admin, $category, 'in_app')) {
+                    $admin->notify(new \App\Notifications\AdminAlertNotification(
+                        $title,
+                        $message,
+                        $category,
+                        $url
+                    ));
+                }
+            }
+        } catch (\Throwable $e) {
+            \Log::warning('alertAdmins failed', ['category' => $category, 'error' => $e->getMessage()]);
+        }
+    }
 }

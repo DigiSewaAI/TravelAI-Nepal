@@ -187,6 +187,14 @@ class ArtCraftClaimController extends Controller
             return redirect()->route('traveler.dashboard-v2')->with('info', __('messages.artcraft_info_already_claimed'));
         }
 
+        // 🆕 Notify admins (fires only on successful claim)
+        \App\Services\NotificationPreferenceService::alertAdmins(
+            'claim',
+            'New ArtCraft Claim',
+            auth()->user()->name . ' verified and claimed an artcraft order',
+            url('/admin/claims')
+        );
+
         return redirect()->route('traveler.dashboard-v2')->with('success', __('messages.artcraft_success_verified'));
     }
 

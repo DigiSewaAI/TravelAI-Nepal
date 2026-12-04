@@ -187,6 +187,14 @@ class HotelClaimController extends Controller
             return redirect()->route('traveler.dashboard-v2')->with('info', __('messages.hotel_info_already_claimed'));
         }
 
+        // 🆕 Notify admins (fires only on successful claim)
+        \App\Services\NotificationPreferenceService::alertAdmins(
+            'claim',
+            'New Hotel Claim',
+            auth()->user()->name . ' verified and claimed a hotel booking',
+            url('/admin/claims')
+        );
+
         return redirect()->route('traveler.dashboard-v2')->with('success', __('messages.hotel_success_verified'));
     }
 

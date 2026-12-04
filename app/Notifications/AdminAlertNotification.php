@@ -19,12 +19,19 @@ class AdminAlertNotification extends Notification
 
     public function via($notifiable): array
     {
+        // Respect admin notification preferences (Settings page)
+        if (!\App\Services\NotificationPreferenceService::shouldNotify($notifiable, $this->category, 'in_app')) {
+            return [];
+        }
+
         $channels = ['database'];
         if (empty($notifiable->email)) {
             return $channels;
         }
         if (in_array($this->category, ['sos', 'payment', 'verification'], true)) {
-            $channels[] = 'mail';
+            if (\App\Services\NotificationPreferenceService::shouldNotify($notifiable, $this->category, 'email')) {
+                $channels[] = 'mail';
+            }
         }
         return $channels;
     }

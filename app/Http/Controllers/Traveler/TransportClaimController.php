@@ -200,6 +200,14 @@ class TransportClaimController extends Controller
             return redirect()->route('traveler.dashboard-v2')->with('info', __('messages.transport_info_already_claimed'));
         }
 
+        // 🆕 Notify admins (fires only on successful claim)
+        \App\Services\NotificationPreferenceService::alertAdmins(
+            'claim',
+            'New Transport Claim',
+            auth()->user()->name . ' verified and claimed a transport booking',
+            url('/admin/claims')
+        );
+
         return redirect()->route('traveler.dashboard-v2')->with('success', __('messages.transport_success_verified'));
     }
 

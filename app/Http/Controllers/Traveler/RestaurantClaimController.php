@@ -248,6 +248,14 @@ class RestaurantClaimController extends Controller
                     'created_at' => now(),
                 ]);
             });
+
+            // 🆕 Notify admins (preference-aware) — fires only after successful commit
+            \App\Services\NotificationPreferenceService::alertAdmins(
+                'claim',
+                'New Restaurant Claim',
+                $user->name . ' verified and claimed order ' . $order->order_number,
+                url('/admin/claims')
+            );
         } catch (\Illuminate\Database\QueryException $e) {
             if ($e->getCode() === '23000') {
                 return redirect()->route('traveler.dashboard-v2')
