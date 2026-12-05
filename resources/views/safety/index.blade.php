@@ -207,7 +207,7 @@
 
         <!-- Map Section (Takes 2/3 width) -->
         <div class="lg:col-span-2">
-            <div class="glass-card rounded-2xl p-1 shadow-lg border border-gray-200 overflow-hidden relative">
+            <div class="glass-card rounded-2xl p-1 shadow-lg border border-gray-200 overflow-hidden relative isolate z-0">
                 <div class="bg-white rounded-xl p-4 md:p-6 relative">
                     <div class="flex items-center justify-between mb-4">
                         <h2 class="text-xl font-bold text-gray-900 flex items-center gap-2">
@@ -217,11 +217,11 @@
                     </div>
 
                     <!-- Map Container -->
-                    <div id="safetyMap" class="w-full h-[500px] rounded-xl z-0 border border-gray-200 relative"
+                    <div id="safetyMap" class="w-full h-[500px] rounded-xl z-0 border border-gray-200 relative isolate"
                          data-i18n='@json($safetyI18n)'
                          data-safety-base="{{ $safetyBase }}">
                         <!-- Loading State -->
-                        <div id="mapLoader" class="absolute inset-0 bg-white/80 backdrop-blur-sm z-[1000] flex items-center justify-center rounded-xl">
+                        <div id="mapLoader" class="absolute inset-0 bg-white/80 backdrop-blur-sm z-20 flex items-center justify-center rounded-xl">
                             <div class="flex flex-col items-center gap-3">
                                 <i class="fas fa-circle-notch fa-spin text-3xl text-blue-600"></i>
                                 <span class="text-sm font-medium text-gray-600">{{ __('messages.safety_map_loading') }}</span>
@@ -230,7 +230,7 @@
                     </div>
 
                     <!-- Custom Map Legend -->
-                    <div class="absolute bottom-8 right-8 z-[500] bg-white/95 backdrop-blur-md p-3 rounded-xl shadow-lg border border-gray-200 text-xs hidden md:block">
+                    <div class="absolute bottom-8 right-8 z-30 bg-white/95 backdrop-blur-md p-3 rounded-xl shadow-lg border border-gray-200 text-xs hidden md:block">
                         <p class="font-bold text-gray-700 mb-2">{{ __('messages.safety_map_legend') }}</p>
                         <div class="space-y-1.5">
                             <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-500"></span> {{ __('messages.safety_legend_critical') }}</div>

@@ -9,3 +9,10 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+/* ===== Fix: Leaflet z-index not overlapping sticky header ===== */
+.leaflet-container { isolation: isolate; z-index: 0; }
+.leaflet-pane      { z-index: 1 !important; }
+.leaflet-top,
+.leaflet-bottom    { z-index: 2 !important; }
+.leaflet-control   { z-index: 3 !important; }
+.leaflet-popup     { z-index: 4 !important; }
