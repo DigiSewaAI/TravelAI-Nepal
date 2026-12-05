@@ -55,6 +55,7 @@ return [
     |--------------------------------------------------------------------------
     */
     'alert' => [
+        'enabled' => env('SAFETY_ALERTS_ENABLED', false), // Global alert delivery kill-switch
         'dedup_window_minutes' => 60,        // Don't send same alert within X minutes
         'resend_on_severity_change' => true,
     ],

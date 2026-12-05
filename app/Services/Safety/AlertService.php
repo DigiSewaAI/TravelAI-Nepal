@@ -31,6 +31,17 @@ class AlertService
      */
     public function checkAllTravelers(TravelSafetyIncident $incident): array
     {
+        // Defense layer 2: service-level guard — catches any bypass
+        if (!config('safety.alert.enabled', false)) {
+            Log::info('AlertService::checkAllTravelers skipped: alerts disabled', [
+                'incident_id' => $incident->id,
+            ]);
+            return [
+                'affected_users' => [],
+                'alerts' => [],
+            ];
+        }
+
         $affectedUsers = [];
         $alertsCreated = [];
 

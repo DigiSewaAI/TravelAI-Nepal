@@ -84,12 +84,18 @@ class ProcessIncidentDetectionJob implements ShouldQueue
                     ]);
                 }
 
-                // 4. Dispatch alert job for this incident
-                try {
-                    SendSafetyAlertsJob::dispatch($incident->id);
-                } catch (\Exception $e) {
-                    Log::warning('Send safety alerts job dispatch failed', [
-                        'error' => $e->getMessage()
+                // 4. Dispatch alert job for this incident — ONLY if alerts enabled
+                if (config('safety.alert.enabled', false)) {
+                    try {
+                        SendSafetyAlertsJob::dispatch($incident->id);
+                    } catch (\Exception $e) {
+                        Log::warning('Send safety alerts job dispatch failed', [
+                            'error' => $e->getMessage()
+                        ]);
+                    }
+                } else {
+                    Log::info('Safety alert dispatch skipped: alerts disabled by config', [
+                        'incident_id' => $incident->id,
                     ]);
                 }
 

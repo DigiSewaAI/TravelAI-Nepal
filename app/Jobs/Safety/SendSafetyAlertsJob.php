@@ -24,6 +24,14 @@ class SendSafetyAlertsJob implements ShouldQueue
 
     public function handle(AlertService $alertService): void
     {
+        // Defense layer 1: global config guard — no alerts while disabled
+        if (!config('safety.alert.enabled', false)) {
+            Log::info('SendSafetyAlertsJob skipped: alerts disabled by config', [
+                'incident_id' => $this->incidentId ?? 'all',
+            ]);
+            return;
+        }
+
         if ($this->incidentId) {
             // Send alerts for specific incident
             $incident = TravelSafetyIncident::find($this->incidentId);
