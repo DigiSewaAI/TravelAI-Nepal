@@ -25,14 +25,13 @@ class AdminAlertNotification extends Notification
         }
 
         $channels = ['database'];
-        if (empty($notifiable->email)) {
-            return $channels;
+
+        // Email — if user has email AND preference enabled for this category
+        if (!empty($notifiable->email)
+            && \App\Services\NotificationPreferenceService::shouldNotify($notifiable, $this->category, 'email')) {
+            $channels[] = 'mail';
         }
-        if (in_array($this->category, ['sos', 'payment', 'verification'], true)) {
-            if (\App\Services\NotificationPreferenceService::shouldNotify($notifiable, $this->category, 'email')) {
-                $channels[] = 'mail';
-            }
-        }
+
         return $channels;
     }
 
