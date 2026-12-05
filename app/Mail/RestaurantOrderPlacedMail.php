@@ -5,13 +5,12 @@ namespace App\Mail;
 use App\Models\Provider;
 use App\Models\RestaurantOrder;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Storage;
 
-class RestaurantOrderPlacedMail extends Mailable implements ShouldQueue
+class RestaurantOrderPlacedMail extends Mailable
 {
     use Queueable, SerializesModels;
 

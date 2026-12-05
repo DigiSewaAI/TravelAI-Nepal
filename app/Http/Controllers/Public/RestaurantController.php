@@ -8,6 +8,7 @@ use App\Models\MenuItem;
 use App\Models\RestaurantTable;
 use App\Models\RestaurantReservation;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
 class RestaurantController extends Controller
@@ -30,7 +31,6 @@ class RestaurantController extends Controller
             ->orderBy('table_number')
             ->get();
 
-        // 🆕 Fetch Active Offers
         $offers = \App\Models\ProviderOffer::where('provider_id', $service->provider_id)
             ->where('is_active', true)
             ->where('valid_until', '>=', now())
@@ -42,7 +42,7 @@ class RestaurantController extends Controller
 
     public function reserve(Request $request, $slug)
     {
-        $service = Service::where('slug', $slug)->firstOrFail();
+        $service = Service::with('provider.user')->where('slug', $slug)->firstOrFail();
 
         $validated = $request->validate([
             'table_id' => 'required|exists:restaurant_tables,id',
@@ -60,33 +60,37 @@ class RestaurantController extends Controller
 
         $reservation = RestaurantReservation::create($validated);
 
-        // 📧 1. Send Email to Customer (Queue -> Send)
+        // 📧 1. Customer Email (no try/catch — यदि error आयो, थाहा होस्)
         if ($reservation->customer_email) {
+            Mail::to($reservation->customer_email)
+                ->send(new \App\Mail\ReservationCreatedMail($reservation));
+        }
+
+        // 📧 2. Provider Email
+        $providerEmail = optional($service->provider)->contact_email;
+        if ($providerEmail) {
             try {
-                \Mail::to($reservation->customer_email)->send(new \App\Mail\ReservationCreatedMail($reservation));
+                Mail::to($providerEmail)
+                    ->send(new \App\Mail\ProviderReservationReceivedMail($reservation));
             } catch (\Throwable $e) {
-                \Log::warning('Reservation email failed', ['id' => $reservation->id, 'error' => $e->getMessage()]);
+                Log::warning('Provider reservation email failed', [
+                    'id' => $reservation->id,
+                    'error' => $e->getMessage(),
+                ]);
             }
         }
 
-        // 📧 2. NEW FIX: Send Email to Provider
+        // 🔔 3. Provider Bell Notification
         try {
-            $providerEmail = $service->provider->contact_email;
-            if ($providerEmail) {
-                \Mail::to($providerEmail)->send(new \App\Mail\ProviderReservationReceivedMail($reservation));
-            }
-        } catch (\Throwable $e) {
-            \Log::warning('Provider reservation email failed', ['id' => $reservation->id, 'error' => $e->getMessage()]);
-        }
-
-        // 🔔 3. Send Notification to Provider (Bell)
-        try {
-            $providerUser = $service->provider->user;
+            $providerUser = optional($service->provider)->user;
             if ($providerUser) {
                 $providerUser->notify(new \App\Notifications\NewReservationNotification($reservation));
             }
         } catch (\Throwable $e) {
-            \Log::warning('Reservation provider notify failed', ['id' => $reservation->id, 'error' => $e->getMessage()]);
+            Log::warning('Reservation provider notify failed', [
+                'id' => $reservation->id,
+                'error' => $e->getMessage(),
+            ]);
         }
 
         return back()->with('success', 'Your table reservation request has been sent! The restaurant will confirm shortly.');
